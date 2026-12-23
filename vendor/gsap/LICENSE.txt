@@ -1,0 +1,2 @@
+GSAP 3.15.1, ScrollTrigger and SplitText.
+Copyright 2026, GreenSock. Used under the standard GSAP licence: https://gsap.com/standard-license
