@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Remains</title>
+<meta name="claude:search" content="A scroll documentary about coal mining and the underground fire in Jharia, Dhanbad, told along a seven-stop route from Kusunda Mine to Jharia Mine. Visitors descend through the rock, travel a sideways timeline from 1894 to 2025, watch footage, open photographs, see animated explainers and hear conversations. Colourful, photographic, with bold condensed type, a generated soundscape and ember, marigold and dusk-blue grounds. Also a long-form documentary website or interactive feature.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/story.css">
+</head>
+<body class="locked">
+
+<!-- ===== Fixed interface ===== -->
+<header id="bar">
+  <button class="pill" id="home" aria-label="What Remains, back to the start screen">What Remains</button>
+  <span class="grow"></span>
+  <button class="pill" id="menuBtn">Chapters</button>
+  <button class="pill" id="snd" aria-pressed="false"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span>Sound off</span></button>
+</header>
+<div id="line" aria-hidden="true"><i></i></div>
+<button class="btn sm" id="back" hidden><span>Back to where you were</span></button>
+<nav id="dock" aria-label="Stops on the route">
+  <button data-d="-1" aria-label="Previous stop"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+  <span><b id="dockN"></b><em id="dockT"></em></span>
+  <button data-d="1" aria-label="Next stop"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+</nav>
+
+<!-- ===== Start screen ===== -->
+<div id="gate" role="dialog" aria-label="Start the documentary">
+  <div class="scene">
+    <img class="g0" src="media/01-kusunda-3.jpg" alt="A person carries a basket of coal on their head through drifting dust at Kusunda">
+    <h1><span>What</span> <span>Remains</span></h1>
+    <img class="g1" src="media/art/gate-figure.webp" alt="" aria-hidden="true">
+    <canvas id="gdust" aria-hidden="true"></canvas>
+  </div>
+  <div class="foot">
+    <p class="intro">A documentary in seven stops, from Kusunda to Jharia, Dhanbad.</p>
+    <div class="btns">
+      <button class="btn" data-go="1"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span>Begin with sound</span></button>
+      <button class="btn ghost" data-go="0"><span>Begin silently</span></button>
+      <button class="btn ghost" id="resume" hidden><span>Continue where you left off</span></button>
+    </div>
+    <p class="note">Contains footage of mine fires and interviews about health and displacement.</p>
+  </div>
+</div>
+
+<main id="story">
+<!-- ===== Cold open ===== -->
+<section id="open" data-ch="Cold open" data-mix="wind:.5,rumble:.5,fire:.25">
+  <div class="stick">
+    <div class="chunk"><video data-v="00-cold-open" muted loop playsinline preload="metadata" poster="media/00-cold-open-poster.jpg"></video></div>
+    <p class="l1">The first fire here was recorded in 1916.<sup data-c="3"></sup></p>
+    <p class="l2">The coalfield is still burning.<sup data-c="4"></sup></p>
+    <div class="l3"><h2>What Remains</h2><p>The hidden cost of coal in Jharia, Dhanbad</p><button class="play" data-film="0"><i></i><span>Play the opening film<small>0:24, with its own sound</small></span></button></div>
+  </div>
+</section>
+
+<!-- ===== The question ===== -->
+<section id="q" data-mix="wind:.4,pad:1">
+  <div class="stick"><p class="ask">What remains in the land after the coal leaves it?</p></div>
+</section>
+
+<!-- ===== Act I ===== -->
+<section class="act" id="act1" data-ch="Act I: The Seam" data-act="seam" data-mix="wind:.5,pad:.8" style="--g:var(--sky);--i:var(--coal)">
+  <div class="stick"><b class="hi" lang="hi">परत</b><p>Act one</p><h2>The Seam</h2></div>
+</section>
+<section id="descent" data-mix="rumble:.7,wind:.2,drip:1">
+  <div class="dsky" aria-hidden="true"></div>
+  <img class="earth" src="media/art/descent.webp" width="1600" height="4770" alt="Miniature scene, cut open from top to bottom: a village and a winding tower stand on the surface, and a mine shaft runs down through soil, sandstone and a black coal seam to timbered tunnels where miners work">
+  <div class="shaft" aria-hidden="true"><div class="dark"></div><canvas class="dustc"></canvas><div class="lift"><i class="rope"></i><div class="cage"><i class="glow"></i><img src="media/art/cage.webp" alt=""></div></div></div>
+  <div class="lay sky"></div>
+  <div class="lay soil"><b>Soil</b><div class="card"><p>Beneath the town lies one of India’s largest reserves of prime coking coal, the coal used to make steel.<sup data-c="1"></sup></p></div></div>
+  <div class="lay sand"><b>Sandstone and shale</b><div class="card r"><p>Layers of sandstone and shale hold the seams in place, metres below homes, roads and fields.</p></div></div>
+  <div class="lay coalseam"><b>Coal seam</b><div class="card"><p>Commercial mining began in 1894.<sup data-c="2"></sup> Over the following century, seams were worked, abandoned and worked again.</p></div></div>
+  <div class="lay shale"><b>Old workings</b><p class="follow">The seam is the beginning of this story. Follow it.</p></div>
+</section>
+
+<!-- ===== A century of extraction ===== -->
+<section id="tl" data-ch="A century of extraction, 1894 to 2025" data-mix="machine:.7,wind:.3,pad:.4" aria-label="A century of extraction, 1894 to 2025">
+  <div class="stick">
+    <div class="track" id="track"></div>
+    <div class="ruler" id="ruler" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ===== The route ===== -->
+<section id="route" data-ch="The route" data-mix="wind:.5,pad:.9">
+  <h2 data-t="rise">Seven stops. One road through the coalfield.</h2>
+  <p class="sub">Choose a stop to jump ahead, or keep scrolling to travel all seven in order.</p>
+  <div class="map"><img src="media/art/route.webp" alt="" loading="lazy"><svg viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" pathLength="1" d="M80 400C140 300 200 220 270 250S380 380 450 360 540 180 620 190 720 350 790 330 860 160 940 170 1040 300 1110 290"/><path class="run" pathLength="1" d="M80 400C140 300 200 220 270 250S380 380 450 360 540 180 620 190 720 350 790 330 860 160 940 170 1040 300 1110 290"/></svg><ol id="stops"></ol></div>
+</section>
+
+<!-- ===== Act II ===== -->
+<section class="act" id="act2" data-ch="Act II: The Ground" data-act="ground" data-mix="rumble:.8,wind:.3" style="--g:var(--clay);--i:#fff">
+  <div class="stick"><b class="hi" lang="hi">ज़मीन</b><p>Act two</p><h2>The Ground</h2></div>
+</section>
+<div class="beat" style="--g:#fff;--i:var(--coal)"><p data-t="ink">This is a place people call home.</p></div>
+
+<section id="stop-1" data-stop="1" data-mix="wind:.5,machine:.7,fire:.2">
+  <div class="arr"></div>
+  <div class="say" style="--g:var(--mari);--i:var(--coal)"><p data-t="ink">Homes stand close to the edge of the mine. Smoke rises from the ground nearby, and people go on with their day around it.</p></div>
+  <div class="essay e1">
+    <figure data-f="01-kusunda-6" data-c1="Carrying a basin past the coal yard, Kusunda" data-pos="62% 50%"></figure>
+    <figure data-f="01-kusunda-7" data-c1="A coal picker with his rake, Kusunda" data-pos="58% 50%"></figure>
+    <figure data-f="01-kusunda-8" data-c1="Tending a burning heap, Kusunda" data-pos="50% 45%"></figure>
+    <figure data-f="01-kusunda-9" data-c1="Crossing the stream below the spoil heaps, Kusunda" data-pos="50% 70%"></figure>
+  </div>
+  <div class="say" style="--g:#fff;--i:var(--coal)"><p data-t="ink">Around the mine, coal is also collected by hand and carried away to sell. For many households it is a source of income.</p></div>
+  <figure class="wide" data-f="01-kusunda-5" data-c1="Smoke and still water beside the spoil heap, Kusunda"></figure>
+  <blockquote class="quote" style="--g:var(--rani);--i:#fff"><p data-t="ink">“There is fire just below the soil surface in our village.”</p><footer>Mohammad Manir, Baesbarah village, Sijua<br>As told to Mongabay, 2017<sup data-c="20"></sup></footer></blockquote>
+</section>
+
+<section id="stop-2" data-stop="2" data-mix="water:1,wind:.3">
+  <div class="arr"></div>
+  <div class="xp" id="water" style="--g:#bfe0ee">
+    <div class="stage"><div class="pic" data-scene="water" role="img" aria-label="Miniature scene: rain falls on a heap of mine spoil, brown runoff fills a stream, and the stream reaches the Damodar river"></div></div><div class="steps"><div class="card"><p>Rain falls on heaps of mine spoil and carries material downhill.</p></div><div class="card"><p>That runoff reaches streams like this one, which residents nearby use.</p></div><div class="card"><p>The streams feed the Damodar. In March 2015, 23 units, including power plants and coal washeries, were served notices for polluting it.<sup data-c="13"></sup></p></div></div>
+  </div>
+  <div class="essay e2">
+    <figure data-f="02-stream-1" data-c1="Spoil heap above standing water, the stream"></figure>
+    <figure data-f="02-stream-2" data-c1="Runoff channel beside the road, the stream"></figure>
+  </div>
+  <div class="vials" style="--g:var(--teal);--i:#fff"><div id="vials" role="img" aria-label="15 sample tubes, all 15 over the limit"></div><div><h3>15 sites tested. All 15 over the limit.</h3><p>A 2026 CSIR-CIMFR study tested water from 15 sites across the coalfield: collieries, washeries, spoil dumps and the Damodar. Every sample exceeded WHO limits for aluminium and cadmium.<sup data-c="14"></sup></p></div></div>
+</section>
+
+<section id="stop-3" data-stop="3" data-mix="road:1,wind:.5">
+  <div class="arr"></div>
+  <div class="strip" id="strip"><div class="stick"><div class="row" id="row"></div></div></div>
+  <div class="air" style="--g:var(--dust);--i:var(--coal)">
+    <h3 data-t="rise">In 2018, Jharia’s air carried more than five times the national limit for coarse dust.</h3>
+    <div class="boxes"><figure><canvas data-n="60"></canvas><figcaption><b>60</b> National limit</figcaption></figure><figure class="hot"><canvas data-n="322"></canvas><figcaption><b data-count="322">322</b> Jharia, 2018</figcaption></figure></div>
+    <p>Each speck is one microgram of PM10 in a cubic metre of air, as an annual average. PM10 particles are small enough to be breathed deep into the lungs. Jharia’s level was the highest of 287 Indian cities monitored.<sup data-c="18"></sup></p>
+  </div>
+</section>
+
+<section id="stop-4" data-stop="4" data-mix="machine:1,rumble:.6">
+  <div class="arr"></div>
+  <div class="xp" id="bench" style="--g:#f7cf8a">
+    <div class="stage"><div class="pic" data-scene="bench" role="img" aria-label="Miniature scene: an open-cast pit is dug down in steps to a coal seam while the spoil heap beside it grows"></div></div><div class="steps"><div class="card"><p>Soil and rock above the coal, the overburden, are stripped away.</p></div><div class="card"><p>The pit is cut downward in steps, called benches.</p></div><div class="card"><p>The coal seam is exposed to air and loaded out.</p></div><div class="card"><p>What was removed is piled alongside as spoil.</p></div></div>
+  </div>
+  <div class="essay e4">
+    <figure data-f="04-mine-3" data-c1="Loading coal below the smoking heaps, Kenduadih Mine" data-pos="50% 55%"></figure>
+    <figure data-f="04-mine-4" data-c1="Coal heaps burning beside the water, Kenduadih Mine"></figure>
+  </div>
+  <blockquote class="quote" style="--g:var(--mari);--i:var(--coal)"><p data-t="ink">“The walls and the floor crack when explosives are used…”</p><footer>Lal Bahadur Singh, Rajput Basti, Kenduadih<br>As told to NewsClick<sup data-c="21"></sup></footer></blockquote>
+</section>
+<div class="beat" style="--g:var(--dusk);--i:#fff"><p data-t="ink">The coal becomes a country’s steel. The ground keeps what is left.</p></div>
+
+<!-- ===== How the ground burns ===== -->
+<section id="burn" class="xp" data-ch="How the ground burns" data-mix="fire:.8,rumble:.9" style="--g:#5b2a1c">
+  <div class="stage"><div class="pic" data-scene="burn" role="img" aria-label="Miniature scene, cut open: air reaches a coal seam under a village, the seam catches fire, the ground cracks and the houses sink"></div></div><div class="steps"><div class="card"><h3>How the ground burns</h3><p>Keep scrolling to see how a coal fire starts and spreads underground.</p></div><div class="card"><p>Coal exposed by mining, or left in old workings, comes into contact with air.</p></div><div class="card"><p>It slowly heats and, in places, ignites.</p></div><div class="card"><p>Fire spreads through the seam underground, out of sight.</p></div><div class="card"><p>The rock above weakens. Cracks open and release smoke and gas.</p></div><div class="card"><p>The surface sinks. Homes and roads above are put at risk.</p></div></div>
+</section>
+<figure class="wide opt" data-video="10-smoke-crack"></figure>
+
+<section id="stop-5" data-stop="5" class="appr" data-mix="road:.6,rumble:.7,fire:.2" style="--g:#fff;--i:var(--coal)">
+  <h2 data-t="rise">The road breaks</h2>
+  <figure class="wide slab" data-f="05-katras-1" data-c1="Road slab broken by sinking ground, Katras Road"></figure>
+  <figure class="wide opt" data-f="05-katras-2" data-c1="Collapsed road surface, Katras Road"></figure>
+</section>
+<section id="stop-6" data-stop="6" data-mix="fire:.6,road:.4,rumble:.6">
+  <div class="heat"><div class="stick"><h2>Toward the fire</h2></div></div>
+  <figure class="wide opt" data-video="06-jharia-road"></figure>
+  <div class="essay e2 optbox"><figure class="opt" data-f="06-jharia-road-1" data-c1="Coal sacks pushed by bicycle, Jharia Road"></figure><figure class="opt" data-f="06-jharia-road-2" data-c1="The road toward Jharia"></figure></div>
+</section>
+<div class="beat" style="--g:var(--ember);--i:#fff"><p data-t="ink">Here, homes stand above the fire.</p></div>
+
+<section id="stop-7" data-stop="7" data-mix="fire:1,rumble:.8,pad:.3">
+  <div class="arr" data-n="7"></div>
+  <div class="area" style="--g:var(--dusk);--i:#fff"><h3 data-t="rise">The fire on the surface has shrunk. It has not gone out.</h3>
+    <div class="circ" role="img" aria-label="Fire-affected area drawn to scale: 17.32 square kilometres at nationalisation, 1.80 square kilometres in the 2020 to 2021 survey"><i class="then"></i><i class="now"></i><span class="t1"><b>17.32 sq km</b>At nationalisation</span><span class="t2"><b>1.80 sq km</b>2020–21 survey</span></div>
+    <p>In September 2023 the coal ministry said the surface area on fire had fallen to 1.80 sq km, based on a 2020–21 satellite survey.<sup data-c="12"></sup> What remains burns beneath homes.<sup data-c="17"></sup></p></div>
+  <div class="essay e1 optbox"><figure class="opt" data-f="07-jharia-5" data-c1="A coal heap on fire, Jharia Mine"></figure><figure class="opt" data-f="07-jharia-2" data-c1="Loading baskets of coal, Jharia Mine" data-pos="62% 50%"></figure><figure class="opt" data-f="07-jharia-3" data-c1="A block of coal, carried on the head, Jharia Mine"></figure><figure class="opt" data-f="07-jharia-4" data-c1="Coal burning in the open, Jharia Mine"></figure></div>
+  <blockquote class="quote" style="--g:var(--ember);--i:#fff"><p data-t="ink">“The temperature in my house is 50–60 degrees Celsius throughout the year.”</p><footer>Jeevan Raut, Jharia<br>As told to The Quint, 2024<sup data-c="22"></sup></footer></blockquote>
+  <figure class="wide opt" data-f="07-jharia-still" data-c1="Jharia Mine"></figure>
+</section>
+
+<!-- ===== Act III ===== -->
+<section class="act" id="act3" data-ch="Act III: The Cost" data-act="cost" data-mix="wind:.4,pad:.9" style="--g:#fff;--i:var(--coal)">
+  <div class="stick"><b class="hi" lang="hi">क़ीमत</b><p>Act three</p><h2>The Cost</h2></div>
+</section>
+<div class="beat" style="--g:var(--mari);--i:var(--coal)"><p data-t="ink">Behind every figure is a family.</p></div>
+
+<section id="work" data-ch="The weight of a living" data-mix="road:.4,wind:.5,pad:.4">
+  <div class="lead"><h2 data-t="rise">The weight of a living</h2><p>Before Jharia’s coal reaches a factory, much of it is carried by people. Some is mined by machines. Some is picked by hand from the edges of the pits and pushed out on bicycles.</p></div>
+  <div class="bike"><div class="stick">
+    <div class="skyc" aria-hidden="true"><i class="stars"></i><i class="sun"></i><i class="moon"></i></div>
+    <div class="hills" aria-hidden="true"></div>
+    <div class="road" aria-hidden="true"></div>
+    <div class="rider" role="img" aria-label="A person pushes a bicycle loaded with sacks of coal"></div><div class="tint" aria-hidden="true"></div>
+    <div class="facts"><p><b>4 am</b>Loading begins, before light.<sup data-c="24"></sup></p><p><b>250 kg</b>The most a carrier ties on: five times a body of about 50 kg.<sup data-c="24"></sup></p><p><b>30–60 km</b>Pushed on foot, not ridden.<sup data-c="24"></sup></p><p><b>3 days</b>For one delivery.<sup data-c="24"></sup></p><p><b>About ₹1</b>Earned per kilogram sold.<sup data-c="25"></sup></p></div>
+  </div></div>
+  <div class="pick"><figure data-f="01-kusunda-1" data-c1="Carrying coal up from the pit, Kusunda" data-pos="62% 50%"></figure><div><h3 data-t="rise">Sunrise to sunset</h3><p>Women pick coal from the dumps from morning, filling about 50 kg a day. A sack sells for ₹150–200.<sup data-c="26"></sup></p><p>Children work beside them, some as young as seven or eight.<sup data-c="27"></sup> One 16-year-old who finished Class 10 now spends her days on the coal heap with her grandmother; the nearest school is too far, and her father has no income.<sup data-c="26"></sup></p></div></div>
+  <div class="tb"><h3 data-t="rise">What the body keeps</h3><div><div class="ppl" data-n="19"></div><p><b data-count="19">19</b> people with tuberculosis in 60 households near the coalfield.</p></div><div><div class="ppl far" data-n="2"></div><p><b>2</b> in households farther from the mines.<sup data-c="28"></sup></p></div></div>
+  <p class="endnote">An estimated 48,500 people move coal by bicycle in Jharkhand, about 1.4 million tonnes a year.<sup data-c="25"></sup></p>
+</section>
+
+<section id="chowk" data-ch="Indira Chowk" data-mix="rumble:.35">
+  <svg class="crack" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 0 34 90 26 180l7 90-9 90 11 90-8 90 9 90-11 90 8 90-5 90 3 100"/></svg><i class="under"></i>
+  <p class="when">24 May 2017, Indira Chowk, Jharia</p><p>Bablu Khan, a mechanic, was outside his roadside garage with his son, Rahim.</p><p>The ground opened under the boy. His father jumped in after him.</p><p>The pit was at least 100 feet deep, and the coal beneath it was burning.<sup data-c="30"></sup></p><p>Neither of them came out.<sup data-c="29"></sup></p><p>In July 2025, the ground opened again at the same crossing.<sup data-c="31"></sup></p>
+</section>
+
+<section id="conv" data-ch="Three conversations" data-mix="wind:.35">
+  <h2 data-t="rise">Three conversations</h2><p class="sub">Recorded in the coalfield on 29 July 2026 and shown as they were spoken, without cuts. Names have been changed.</p>
+  <div class="cvs" id="cvs"></div>
+</section>
+
+<section id="stay" data-ch="Stay or go" data-mix="wind:.4,pad:.7">
+  <h2 data-t="rise">Why people stay, and where they are sent</h2>
+  <div class="two"><div><h3>Staying</h3><p>The work is here. Families earn from the mines and from collecting and selling coal. People moved to Belgaria say the township should have been built closer to Jharia, where the jobs are.<sup data-c="19"></sup></p></div><figure data-f="14-life-1" data-c1="A child held beside a coal heap" data-pos="45% 40%"></figure></div>
+  <div class="move"><h3>Leaving</h3><p class="n"><b data-count="79159">79,159</b> families the 2009 plan set out to move.<sup data-c="10"></sup></p><div id="ug" role="img" aria-label="79 houses for 79,159 families; 6 of them coloured for the 6,241 moved by 2020"></div><p class="n"><b data-count="6241">6,241</b> moved by September 2020, eleven years in.<sup data-c="10"></sup></p><p class="key">Each house stands for 1,000 families. The yellow ones had moved.</p></div>
+  <div class="dist"><span>Jharia</span><div class="rd"><img src="media/art/house-yellow.webp" alt=""><b>About <em id="km">20</em> km<sup data-c="15"></sup></b></div><span>Belgaria</span></div>
+  <div class="essay e2"><figure data-f="14-belgaria-1" data-c1="Gate of Jharia Vihar Colony, Belgaria, built by the Jharia Rehabilitation and Development Authority"></figure><figure data-f="14-belgaria-2" data-c1="Housing blocks for resettled families, Belgaria"></figure></div>
+  <blockquote class="quote" style="--g:var(--teal);--i:#fff"><p data-t="ink">“This is worse than the coal mines of Jharia — at least there, we had work.”</p><footer>Bablu Singh, resettled in Belgaria<br>As told to Down To Earth, 2025<sup data-c="23"></sup></footer></blockquote>
+</section>
+
+<section id="ledger" data-ch="Promised, disputed" data-mix="wind:.3,pad:.5"><h2 data-t="rise">Promised, disputed</h2><div class="lr h" aria-hidden="true"><span></span><span>Promised or reported</span><span>What residents and critics say</span></div><div id="rows"></div></section>
+
+<section id="web" data-ch="One landscape" data-mix="water:.35,wind:.5,pad:.6"><div class="wl"><h2 data-t="rise">Everything is connected</h2><p id="ntext" aria-live="polite">Choose a part of the landscape to see what it is tied to, and where you saw it.</p><div id="nact"></div><button class="btn dark" id="all"><span>See all connections</span></button></div><div class="net"><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="links" aria-hidden="true"></svg><div id="nodes"></div></div></section>
+
+<section id="epi" data-ch="Epilogue" data-mix="wind:.6,pad:1">
+  <div class="stick"><img src="media/00-cold-open-poster.jpg" alt="Excavators at the bottom of an open-cast pit, smoke rising from the slopes" loading="lazy"><video id="epiv" muted loop playsinline hidden></video><p class="ask">What remains in the land after the coal leaves it?</p></div>
+</section>
+<section id="end" data-ch="Credits and sources" data-mix="pad:.6,wind:.3">
+  <div class="btns"><button class="btn" id="again"><span>Watch again from the start</span></button><button class="btn dark" id="end2"><span>Choose a chapter</span></button></div>
+  <dl><div><dt>Conversations</dt><dd>Three residents of the coalfield.</dd></div><div><dt>Places</dt><dd>Kusunda Mine, The Stream, Kenduadih Road, Kenduadih Mine, Katras Road, Jharia Road, Jharia Mine</dd></div></dl>
+  <div class="ref" id="src"><div><h3>Sources</h3><p>Checked against the linked sources in December 2026.</p><ol id="srcl"></ol></div></div>
+</section>
+</main>
+
+<!-- ===== Dialogs: each one has a plain way back ===== -->
+<dialog id="menu" aria-label="Chapters"><div class="dhead"><h2>Chapters</h2><button class="btn sm" data-close><span>Back to the story</span></button></div><ol id="chs"></ol><button class="btn ghost" id="toStart"><span>Go to the start screen</span></button></dialog>
+<dialog id="cite" aria-label="Source"><div class="dhead"><h3 id="citeN"></h3></div><p id="citeT"></p><div class="btns"><a class="btn sm" id="citeL" target="_blank" rel="noopener"><span>Open the source in a new tab</span></a><button class="btn sm dark" data-close><span>Back to the story</span></button><button class="link" id="citeAll">See all sources</button></div></dialog>
+<dialog id="cine" aria-label="Conversation"><div class="dhead"><div><h2 id="cname"></h2><p id="cmeta"></p></div><button class="btn sm" data-close><span>Back to the story</span></button></div><div id="cvid"></div><div class="btns"><button class="btn sm ghost" id="cnext"><span></span></button></div></dialog>
+<dialog id="box" aria-label="Photograph"><img id="bimg" alt=""><div class="dhead"><p id="bcap"></p><div class="btns"><button class="btn sm ghost" id="bprev"><span>Previous</span></button><button class="btn sm ghost" id="bnext"><span>Next</span></button><button class="btn sm" data-close><span>Back to the story</span></button></div></div></dialog>
+
+<script src="vendor/gsap/gsap.min.js"></script><script src="vendor/gsap/ScrollTrigger.min.js"></script><script src="vendor/gsap/SplitText.min.js"></script><script src="vendor/lenis/lenis.min.js"></script>
+<script src="js/data.js"></script><script src="js/sound.js"></script><script src="js/app.js"></script>
+</body>
+</html>
